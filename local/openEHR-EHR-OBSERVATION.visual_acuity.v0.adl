@@ -167,7 +167,7 @@ Chen DZ, Tham YC, Shen L, Chee SP. A Comparative Validation Study of Near Visual
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"0d7b5b209279d35331ee39ad9de0f55a">
+		["MD5-CAM-1.0.1"] = <"07dd125871b8b58b224b3c1800e61fb6">
 		["build_uid"] = <"d9bd40da-aee6-40ac-a0d6-1acaa53c954b">
 		["ip_acknowledgements"] = <"This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyrighted material of the International Health Terminology Standards Development Organisation (IHTSDO). Where an implementation of this artefact makes use of SNOMED CT content, the implementer must have the appropriate SNOMED CT Affiliate license - for more information contact https://www.snomed.org/snomed-ct/get-snomed or info@snomed.org.">
 		["revision"] = <"0.0.1-alpha">
@@ -693,17 +693,18 @@ definition
 													DV_CODED_TEXT matches {
 														defining_code matches {
 															[local::
-															at0374,    -- Autorefraction-based correction
-															at0375,    -- Subjective refraction-based correction
+															at0386,    -- Unaided
+															at0374,    -- Automated objective refractometry-based correction
+															at0375,    -- Manual subjective refraction-based correction
+															at0620,    -- Automated subjective refraction-based correction
+															at0381,    -- Retinoscopy based correction
 															at0376,    -- Glasses
 															at0377,    -- Rigid contact lens
 															at0378,    -- Soft contact lens
-															at0381,    -- Retinoscopy based correction
+															at0385,    -- Subjective overrefraction-based correction
 															at0382,    -- Corrected
 															at0383,    -- Fogging lens
 															at0384,    -- Pinhole occluder
-															at0385,    -- Subjective overrefraction-based correction
-															at0386,    -- Unaided
 															at0517]    -- Defocus lens
 														}
 													}
@@ -1238,24 +1239,24 @@ Coding with a terminology is recommended. Free text entry should only be permitt
 ">
 				>
 				["at0374"] = <
-					text = <"Autorefraction-based correction">
-					description = <"A correction with powers based on an autorefraction test.">
+					text = <"Automated objective refractometry-based correction">
+					description = <"A correction with powers based on automated objective refractometry, commonly called autorefraction.">
 				>
 				["at0375"] = <
-					text = <"Subjective refraction-based correction">
-					description = <"A correction with powers based on a subjective refraction.">
+					text = <"Manual subjective refraction-based correction">
+					description = <"A correction with powers based on a manual subjective refraction.">
 				>
 				["at0376"] = <
 					text = <"Glasses">
-					description = <"Eyeglasses.">
+					description = <"Eyeglasses or Spectacles.">
 				>
 				["at0377"] = <
 					text = <"Rigid contact lens">
-					description = <"A contact lens with a rigid optical center, including hybrid lenses.">
+					description = <"A contact lens with a rigid optical center surface, including hybrid lenses.">
 				>
 				["at0378"] = <
 					text = <"Soft contact lens">
-					description = <"A soft contact lens with a soft optical center.">
+					description = <"A contact lens with a soft optical center surface, including soft toric or multifocal lenses.">
 				>
 				["at0381"] = <
 					text = <"Retinoscopy based correction">
@@ -1899,6 +1900,10 @@ Supplementary results of reading visual acuity tests can be recorded via the 'su
 					text = <"Habitual, but not for tested distance">
 					description = <"The correction used reflects what the individual regularly uses, but not for viewing at the tested distance.">
 				>
+				["at0620"] = <
+					text = <"Automated subjective refraction-based correction">
+					description = <"A correction with powers based on an automated subjective refraction.">
+				>
 			>
 		>
 		["es-cl"] = <
@@ -2239,24 +2244,24 @@ Coding with a terminology is recommended. Free text entry should only be permitt
  (en)">
 				>
 				["at0374"] = <
-					text = <"*Autorefraction-based correction (en)">
-					description = <"*A correction with powers based on an autorefraction test. (en)">
+					text = <"*Automated objective refractometry-based correction (en)">
+					description = <"*A correction with powers based on automated objective refractometry, commonly called autorefraction. (en)">
 				>
 				["at0375"] = <
-					text = <"*Subjective refraction-based correction (en)">
-					description = <"*A correction with powers based on a subjective refraction. (en)">
+					text = <"*Manual subjective refraction-based correction (en)">
+					description = <"*A correction with powers based on a manual subjective refraction. (en)">
 				>
 				["at0376"] = <
 					text = <"*Glasses (en)">
-					description = <"*Eyeglasses. (en)">
+					description = <"*Eyeglasses or Spectacles. (en)">
 				>
 				["at0377"] = <
 					text = <"*Rigid contact lens (en)">
-					description = <"*A contact lens with a rigid optical center, including hybrid lenses. (en)">
+					description = <"*A contact lens with a rigid optical center surface, including hybrid lenses. (en)">
 				>
 				["at0378"] = <
 					text = <"*Soft contact lens (en)">
-					description = <"*A soft contact lens with a soft optical center. (en)">
+					description = <"*A contact lens with a soft optical center surface, including soft toric or multifocal lenses. (en)">
 				>
 				["at0381"] = <
 					text = <"*Retinoscopy based correction (en)">
@@ -2900,6 +2905,10 @@ Supplementary results of reading visual acuity tests can be recorded via the 'su
 					text = <"*Habitual, but not for tested distance (en)">
 					description = <"*The correction used reflects what the individual regularly uses, but not for viewing at the tested distance. (en)">
 				>
+				["at0620"] = <
+					text = <"*Automated subjective refraction-based correction (en)">
+					description = <"*A correction with powers based on an automated subjective refraction. (en)">
+				>
 			>
 		>
 		["nb"] = <
@@ -3239,24 +3248,24 @@ Det oppfordres til å registrere de spesifikke hjelpemidlene som ble brukt i clu
 Koding med en terminologi anbefales. Fritekst bør kun tillates dersom det ikke finnes en egnet kodet verdi.">
 				>
 				["at0374"] = <
-					text = <"Korreksjon basert på autorefraksjon">
-					description = <"En korreksjon med styrker basert på en autorefraksjonsmåling.">
+					text = <"*Automated objective refractometry-based correction (en)">
+					description = <"*A correction with powers based on automated objective refractometry, commonly called autorefraction. (en)">
 				>
 				["at0375"] = <
-					text = <"Korreksjon basert på subjektiv refraksjon">
-					description = <"En korreksjon med styrker basert på en subjektiv refraksjon.">
+					text = <"*Manual subjective refraction-based correction (en)">
+					description = <"*A correction with powers based on a manual subjective refraction. (en)">
 				>
 				["at0376"] = <
 					text = <"Briller">
-					description = <"Briller.">
+					description = <"*Eyeglasses or Spectacles. (en)">
 				>
 				["at0377"] = <
 					text = <"Hard kontaktlinse">
-					description = <"En kontaktlinse med hardt optisk senter, inkludert hybridlinser.">
+					description = <"*A contact lens with a rigid optical center surface, including hybrid lenses. (en)">
 				>
 				["at0378"] = <
 					text = <"Myk kontaktlinse">
-					description = <"En kontaktlinse med mykt optisk senter.">
+					description = <"*A contact lens with a soft optical center surface, including soft toric or multifocal lenses. (en)">
 				>
 				["at0381"] = <
 					text = <"Korreksjon basert på retinoskopi">
@@ -3899,6 +3908,10 @@ Supplerende resultater fra lesevisusundersøkelser kan registreres via SLOT-en '
 				["at0619"] = <
 					text = <"*Habitual, but not for tested distance (en)">
 					description = <"*The correction used reflects what the individual regularly uses, but not for viewing at the tested distance. (en)">
+				>
+				["at0620"] = <
+					text = <"*Automated subjective refraction-based correction (en)">
+					description = <"*A correction with powers based on an automated subjective refraction. (en)">
 				>
 			>
 		>
