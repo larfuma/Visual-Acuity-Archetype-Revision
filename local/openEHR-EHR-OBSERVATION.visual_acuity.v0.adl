@@ -40,23 +40,28 @@ description
 			language = <[ISO_639-1::nb]>
 			purpose = <"For å registrere resultatet av visusundersøkelser, som vanligvis utføres ved å tallfeste individets evne til å oppdage, skille eller gjenkjenne visuelle forskjeller eller symboler.">
 			keywords = <"øye","syn","synsstyrke","visus","VA","oftalmologisk","visuell","Snellen","lav kontrast","defokus","pinhole","lyssans","gitter","BCVA","BRVA","EDTRS","logMAR","desimal","logRAD","lesing">
-			use = <"Brukes for å registrere én enkelt visusundersøkelse per hendelse.
+			use = <"*Use to record a single assessment of visual acuity per event.
 
-Brukes både for undersøkelser som søker å finne den høyest oppnåelige visus, og for undersøkelser der visus under spesielle betingelser er av interesse.
+Use both for assessments attempting to identify the highest attainable visual acuity, as well as those where the visual acuity under special conditions is of interest.
 
-Bruk clusteret 'Resultat' for å registrere undersøkelsens primære notasjon, vanligvis ved å fylle ut kun ett av de underliggende elementene per hendelse.
+Use both for assessments where devices, such as spectacles, are used to correct for refractive errors, and those where nothing is placed in the eye. 
+Visual acuity tests where nothing is placed in front of the eye are commonly called unaided or uncorrected visual acuity test, while some practitioners use the term \"vision test\" for them. 
 
-Bruk clusteret 'Avledet resultat' for å registrere et vilkårlig antall omregninger eller avledninger til andre notasjoner.
+those where devices are used to correct the eye(s) refractive errors. 
 
-Bruk SLOT-en 'Supplerende resultater' for strukturerte resultater som ikke dekkes av andre elementer.
+Use the 'Result'-cluster to record the primary notation of the assessment, typically only using one of the contained elements per event. 
 
-Bruk SLOT-en 'Synshjelpemiddel per øye' for å registrere hva som var plassert foran øyet eller øynene under undersøkelsen.
-Dette gjør det mulig å registrere fleksible kombinasjoner av hjelpemidler, inkludert flere korreksjoner foran samme øye.
+Use the 'Derived Results' Cluster to record any number of conversions or derivations into other notations.
 
-Det anbefales å fylle ut elementet 'Type synshjelpemiddel' i alle tilfeller.
-Bruk verdien \"uten korreksjon\" for ukorrigerte undersøkelser der ingenting var plassert foran øyet eller øynene som ble undersøkt.
+Use the 'Supplementary results'-SLOT for structured results not covered by other elements. 
 
-Bruk denne arketypen for undersøkelser av minste synbare, oppløsbare eller gjenkjennbare visus, så vel som lesevisus, men vurder å angi dette ved hjelp av elementet 'Perseptuell oppgave'.">
+Use the 'Visual aid per eye' SLOT to record what was positioned in front of the eye(s) during the assessment. 
+This allows flexible combination of aids to be recorded, including multiple corrections in front of the same eye. 
+
+Population of 'Visual aid type' element is recommended under all circumstances. 
+Use the value \"unaided\" for uncorrected tests where nothing was positioned in front of the tested eye(s).
+
+Use this archetype for tests of minimum detectable, resolveable or recognizable visual acuity as well as reading acuity, but consider specifying this using the 'Perceptive Task' element.  (en)">
 			misuse = <"Brukes ikke for å registrere flere visusundersøkelser i én hendelse.
 
 Clusteret \"Resultat\" skal ikke brukes for å registrere den samme visusundersøkelsen i flere omregnede enheter - kun den primære notasjonen skal dokumenteres der. Dersom det samme resultatet skal omregnes til andre enheter, brukes clusteret \"Avledet resultat\" for alle omregnede resultater.
@@ -73,6 +78,11 @@ Brukes ikke for å registrere vurdering av lysprojeksjon; bruk 'OBSERVATION.ligh
 			use = <"Use to record a single assessment of visual acuity per event.
 
 Use both for assessments attempting to identify the highest attainable visual acuity, as well as those where the visual acuity under special conditions is of interest.
+
+Use both for assessments where devices, such as spectacles, are used to correct for refractive errors, and those where nothing is placed in the eye. 
+Visual acuity tests where nothing is placed in front of the eye are commonly called unaided or uncorrected visual acuity test, while some practitioners use the term \"vision test\" for them. 
+
+those where devices are used to correct the eye(s) refractive errors. 
 
 Use the 'Result'-cluster to record the primary notation of the assessment, typically only using one of the contained elements per event. 
 
@@ -102,6 +112,11 @@ Not to be used for assessing light projection, use 'OBSERVATION.light_projection
 			use = <"*Use to record a single assessment of visual acuity per event.
 
 Use both for assessments attempting to identify the highest attainable visual acuity, as well as those where the visual acuity under special conditions is of interest.
+
+Use both for assessments where devices, such as spectacles, are used to correct for refractive errors, and those where nothing is placed in the eye. 
+Visual acuity tests where nothing is placed in front of the eye are commonly called unaided or uncorrected visual acuity test, while some practitioners use the term \"vision test\" for them. 
+
+those where devices are used to correct the eye(s) refractive errors. 
 
 Use the 'Result'-cluster to record the primary notation of the assessment, typically only using one of the contained elements per event. 
 
@@ -152,7 +167,7 @@ Chen DZ, Tham YC, Shen L, Chee SP. A Comparative Validation Study of Near Visual
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"2bf1a61584669dc493f17ebda858189e">
+		["MD5-CAM-1.0.1"] = <"32e3aa11f2fa94c0e595b799bdbb113d">
 		["build_uid"] = <"d9bd40da-aee6-40ac-a0d6-1acaa53c954b">
 		["ip_acknowledgements"] = <"This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyrighted material of the International Health Terminology Standards Development Organisation (IHTSDO). Where an implementation of this artefact makes use of SNOMED CT content, the implementer must have the appropriate SNOMED CT Affiliate license - for more information contact https://www.snomed.org/snomed-ct/get-snomed or info@snomed.org.">
 		["revision"] = <"0.0.1-alpha">
@@ -659,20 +674,21 @@ definition
 						state matches {
 							ITEM_TREE[at0041] matches {    -- Tree
 								items cardinality matches {0..*; unordered} matches {
-									CLUSTER[at0262] occurrences matches {0..*} matches {    -- Visual aid per eye
+									CLUSTER[at0262] occurrences matches {0..*} matches {    -- Position in front of eye(s)
 										items cardinality matches {1..*; unordered} matches {
-											ELEMENT[at0405] matches {    -- Aided eye
+											ELEMENT[at0405] occurrences matches {0..1} matches {    -- In front of
 												value matches {
 													DV_CODED_TEXT matches {
 														defining_code matches {
 															[local::
 															at0603,    -- Left eye
-															at0604]    -- Right eye
+															at0604,    -- Right eye
+															at0605]    -- Both eyes
 														}
 													}
 												}
 											}
-											ELEMENT[at0373] occurrences matches {0..1} matches {    -- Visual aid type
+											ELEMENT[at0373] matches {    -- Type or lack of correction/device
 												value matches {
 													DV_CODED_TEXT matches {
 														defining_code matches {
@@ -760,6 +776,28 @@ definition
 											ELEMENT[at0565] occurrences matches {0..1} matches {    -- Comment
 												value matches {
 													DV_TEXT matches {*}
+												}
+											}
+											ELEMENT[at0614] occurrences matches {0..1} matches {    -- Keep for next test
+												value matches {
+													DV_CODED_TEXT matches {
+														defining_code matches {
+															[local::
+															at0615,    -- keep
+															at0616]    -- do not keep
+														}
+													}
+												}
+											}
+										}
+									}
+									ELEMENT[at0608] occurrences matches {0..1} matches {    -- Habituality of corrective state
+										value matches {
+											DV_CODED_TEXT matches {
+												defining_code matches {
+													[local::
+													at0609,    -- habitual
+													at0610]    -- not habitual
 												}
 											}
 										}
@@ -860,7 +898,8 @@ ontology
 			items = <
 				["at0000"] = <
 					text = <"Visual acuity test">
-					description = <"A test to quantify an individual's visual acuity as a measure of the ability to detect, resolve or recognize visual details. Sometimes referred to as a vision test. ">
+					description = <"A test to quantify an individual's visual acuity as a measure of the ability to detect, resolve or recognize visual details. 
+Sometimes referred to using more generic terms such as Vision Test. ">
 				>
 				["at0001"] = <
 					text = <"Event Series">
@@ -1089,7 +1128,7 @@ Higher ordinal values represent better visual function. ">
 					description = <"The ambient illuminance in the room where the visual acuity testing is taking place.">
 				>
 				["at0262"] = <
-					text = <"Visual aid per eye">
+					text = <"Position in front of eye(s)">
 					description = <"A cluster describing what type of visual aid was used during the test, and which eye it was positioned in front of.">
 					comment = <"Where multiple devices are positioned in front of the same eye, this cluster is expected to be used once for each.">
 				>
@@ -1184,7 +1223,7 @@ It is encouraged to record the specific aids used within 'Visual aid per eye' cl
 					description = <"This result is classified as a Best Recorded Visual Acuity.">
 				>
 				["at0373"] = <
-					text = <"Visual aid type">
+					text = <"Type or lack of correction/device">
 					description = <"Information specifying the type of device, or lack of a device positioned in front of one of the eyes.">
 					comment = <"Avoid using the generic value \"Corrected\" where the device or provenance of corrective values are known. 
 
@@ -1244,7 +1283,7 @@ Coding with a terminology is recommended. Free text entry should only be permitt
 					description = <"A chart projector.">
 				>
 				["at0405"] = <
-					text = <"Aided eye">
+					text = <"In front of">
 					description = <"The eye in front of which the visual aid was positioned.">
 					comment = <"For monocular tests where the partner eye is fully occluded, the assumption is that the visual aid is positioned in front of the eye being tested. 
 In these circumstances automated population from the 'Eye examined' element is possible.
@@ -1810,11 +1849,40 @@ Supplementary results of reading visual acuity tests can be recorded via the 'su
 				>
 				["at0603"] = <
 					text = <"Left eye">
-					description = <"The aid was positioned in front of the left eye.">
+					description = <"In front of the left eye.">
 				>
 				["at0604"] = <
 					text = <"Right eye">
-					description = <"The aid was positioned in front of the left eye.">
+					description = <"In front of the right eye.">
+				>
+				["at0605"] = <
+					text = <"Both eyes">
+					description = <"In front of both eyes.">
+				>
+				["at0608"] = <
+					text = <"Habituality of corrective state">
+					description = <"">
+				>
+				["at0609"] = <
+					text = <"habitual">
+					description = <"The individual is regularly in this corrective state is regularly">
+				>
+				["at0610"] = <
+					text = <"not habitual">
+					description = <"">
+				>
+				["at0614"] = <
+					text = <"Keep for next test">
+					description = <"An Indicator of whether this correction was maintained for the next VA test. 
+">
+				>
+				["at0615"] = <
+					text = <"keep">
+					description = <"">
+				>
+				["at0616"] = <
+					text = <"do not keep">
+					description = <"">
 				>
 			>
 		>
@@ -1822,7 +1890,8 @@ Supplementary results of reading visual acuity tests can be recorded via the 'su
 			items = <
 				["at0000"] = <
 					text = <"*Visual acuity test (en)">
-					description = <"*A test to quantify an individual's visual acuity as a measure of the ability to detect, resolve or recognize visual details. Sometimes referred to as a vision test.  (en)">
+					description = <"*A test to quantify an individual's visual acuity as a measure of the ability to detect, resolve or recognize visual details. 
+Sometimes referred to using more generic terms such as Vision Test.  (en)">
 				>
 				["at0001"] = <
 					text = <"Event Series">
@@ -2051,7 +2120,7 @@ Higher ordinal values represent better visual function.  (en)">
 					description = <"*The ambient illuminance in the room where the visual acuity testing is taking place. (en)">
 				>
 				["at0262"] = <
-					text = <"*Visual aid per eye (en)">
+					text = <"*Position in front of eye(s) (en)">
 					description = <"*A cluster describing what type of visual aid was used during the test, and which eye it was positioned in front of. 
  (en)">
 					comment = <"*Where multiple devices are positioned in front of the same eye, this cluster is expected to be used once for each. (en)">
@@ -2147,7 +2216,7 @@ It is encouraged to record the specific aids used within 'Visual aid per eye' cl
 					description = <"*This result is classified as a Best Recorded Visual Acuity. (en)">
 				>
 				["at0373"] = <
-					text = <"*Visual aid type (en)">
+					text = <"*Type or lack of correction/device (en)">
 					description = <"*Information specifying the type of device, or lack of a device positioned in front of one of the eyes. (en)">
 					comment = <"*Avoid using the generic value \"Corrected\" where the device or provenance of corrective values are known. 
 
@@ -2207,7 +2276,7 @@ Coding with a terminology is recommended. Free text entry should only be permitt
 					description = <"*A chart projector. (en)">
 				>
 				["at0405"] = <
-					text = <"*Aided eye (en)">
+					text = <"*In front of (en)">
 					description = <"*The eye in front of which the visual aid was positioned. (en)">
 					comment = <"*For monocular tests where the partner eye is fully occluded, the assumption is that the visual aid is positioned in front of the eye being tested. 
 In these circumstances automated population from the 'Eye examined' element is possible.
@@ -2773,11 +2842,40 @@ Supplementary results of reading visual acuity tests can be recorded via the 'su
 				>
 				["at0603"] = <
 					text = <"*Left eye (en)">
-					description = <"*The aid was positioned in front of the left eye. (en)">
+					description = <"*In front of the left eye. (en)">
 				>
 				["at0604"] = <
 					text = <"*Right eye (en)">
-					description = <"*The aid was positioned in front of the left eye. (en)">
+					description = <"*In front of the right eye. (en)">
+				>
+				["at0605"] = <
+					text = <"*Both eyes (en)">
+					description = <"*In front of both eyes. (en)">
+				>
+				["at0608"] = <
+					text = <"*Habituality of corrective state (en)">
+					description = <"">
+				>
+				["at0609"] = <
+					text = <"*habitual (en)">
+					description = <"*The individual is regularly in this corrective state is regularly (en)">
+				>
+				["at0610"] = <
+					text = <"*not habitual (en)">
+					description = <"">
+				>
+				["at0614"] = <
+					text = <"*Keep for next test (en)">
+					description = <"*An Indicator of whether this correction was maintained for the next VA test. 
+ (en)">
+				>
+				["at0615"] = <
+					text = <"*keep (en)">
+					description = <"">
+				>
+				["at0616"] = <
+					text = <"*do not keep (en)">
+					description = <"">
 				>
 			>
 		>
@@ -2785,7 +2883,8 @@ Supplementary results of reading visual acuity tests can be recorded via the 'su
 			items = <
 				["at0000"] = <
 					text = <"Visusundersøkelse">
-					description = <"*A test to quantify an individual's visual acuity as a measure of the ability to detect, resolve or recognize visual details. Sometimes referred to as a vision test.  (en)">
+					description = <"*A test to quantify an individual's visual acuity as a measure of the ability to detect, resolve or recognize visual details. 
+Sometimes referred to using more generic terms such as Vision Test.  (en)">
 				>
 				["at0001"] = <
 					text = <"Hendelsesserie">
@@ -3014,7 +3113,7 @@ Høyere ordinalverdier representerer bedre synsfunksjon.">
 					description = <"Belysningsstyrken i rommet der visusundersøkelsen utføres.">
 				>
 				["at0262"] = <
-					text = <"Synshjelpemiddel per øye">
+					text = <"*Position in front of eye(s) (en)">
 					description = <"Et cluster som beskriver hvilken type synshjelpemiddel som ble brukt under undersøkelsen, og hvilket øye det var plassert foran.">
 					comment = <"Når flere hjelpemidler er plassert foran samme øye, forventes dette clusteret brukt én gang for hvert av dem.">
 				>
@@ -3109,7 +3208,7 @@ Det oppfordres til å registrere de spesifikke hjelpemidlene som ble brukt i clu
 					description = <"Dette resultatet er klassifisert som best registrerte visus (Best Recorded Visual Acuity).">
 				>
 				["at0373"] = <
-					text = <"Type synshjelpemiddel">
+					text = <"*Type or lack of correction/device (en)">
 					description = <"Informasjon som angir typen utstyr, eller fravær av utstyr, plassert foran ett av øynene.">
 					comment = <"Unngå å bruke den generiske verdien \"Korrigert\" når utstyret eller opphavet til korreksjonsverdiene er kjent.
 
@@ -3168,7 +3267,7 @@ Koding med en terminologi anbefales. Fritekst bør kun tillates dersom det ikke 
 					description = <"En tavleprojektor.">
 				>
 				["at0405"] = <
-					text = <"Øye med hjelpemiddel">
+					text = <"*In front of (en)">
 					description = <"Øyet som synshjelpemiddelet var plassert foran.">
 					comment = <"Ved monokulære undersøkelser der det andre øyet er helt tildekket, antas det at synshjelpemiddelet er plassert foran øyet som undersøkes.
 Under disse omstendighetene er automatisk utfylling fra elementet 'Undersøkt øye' mulig.
@@ -3734,11 +3833,40 @@ Supplerende resultater fra lesevisusundersøkelser kan registreres via SLOT-en '
 				>
 				["at0603"] = <
 					text = <"Venstre øye">
-					description = <"Hjelpemiddelet var plassert foran venstre øye.">
+					description = <"*In front of the left eye. (en)">
 				>
 				["at0604"] = <
 					text = <"Høyre øye">
-					description = <"Hjelpemiddelet var plassert foran høyre øye.">
+					description = <"*In front of the right eye. (en)">
+				>
+				["at0605"] = <
+					text = <"*Both eyes (en)">
+					description = <"*In front of both eyes. (en)">
+				>
+				["at0608"] = <
+					text = <"*Habituality of corrective state (en)">
+					description = <"">
+				>
+				["at0609"] = <
+					text = <"*habitual (en)">
+					description = <"*The individual is regularly in this corrective state is regularly (en)">
+				>
+				["at0610"] = <
+					text = <"*not habitual (en)">
+					description = <"">
+				>
+				["at0614"] = <
+					text = <"*Keep for next test (en)">
+					description = <"*An Indicator of whether this correction was maintained for the next VA test. 
+ (en)">
+				>
+				["at0615"] = <
+					text = <"*keep (en)">
+					description = <"">
+				>
+				["at0616"] = <
+					text = <"*do not keep (en)">
+					description = <"">
 				>
 			>
 		>
