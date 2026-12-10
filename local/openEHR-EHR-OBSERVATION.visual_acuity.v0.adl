@@ -152,7 +152,7 @@ Chen DZ, Tham YC, Shen L, Chee SP. A Comparative Validation Study of Near Visual
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"6DDF574B48E4DABA41B58EF810674487">
+		["MD5-CAM-1.0.1"] = <"2bf1a61584669dc493f17ebda858189e">
 		["build_uid"] = <"d9bd40da-aee6-40ac-a0d6-1acaa53c954b">
 		["ip_acknowledgements"] = <"This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyrighted material of the International Health Terminology Standards Development Organisation (IHTSDO). Where an implementation of this artefact makes use of SNOMED CT content, the implementer must have the appropriate SNOMED CT Affiliate license - for more information contact https://www.snomed.org/snomed-ct/get-snomed or info@snomed.org.">
 		["revision"] = <"0.0.1-alpha">
@@ -860,7 +860,7 @@ ontology
 			items = <
 				["at0000"] = <
 					text = <"Visual acuity test">
-					description = <"A test to quantify an individual's visual acuity as a measure of the ability to detect, resolve or recognize visual details. ">
+					description = <"A test to quantify an individual's visual acuity as a measure of the ability to detect, resolve or recognize visual details. Sometimes referred to as a vision test. ">
 				>
 				["at0001"] = <
 					text = <"Event Series">
@@ -1822,7 +1822,7 @@ Supplementary results of reading visual acuity tests can be recorded via the 'su
 			items = <
 				["at0000"] = <
 					text = <"*Visual acuity test (en)">
-					description = <"*A test to quantify an individual's visual acuity as a measure of the ability to detect, resolve or recognize visual details.  (en)">
+					description = <"*A test to quantify an individual's visual acuity as a measure of the ability to detect, resolve or recognize visual details. Sometimes referred to as a vision test.  (en)">
 				>
 				["at0001"] = <
 					text = <"Event Series">
@@ -2785,7 +2785,7 @@ Supplementary results of reading visual acuity tests can be recorded via the 'su
 			items = <
 				["at0000"] = <
 					text = <"Visusundersøkelse">
-					description = <"En undersøkelse for å tallfeste et individs visus som et mål på evnen til å oppdage, skille eller gjenkjenne visuelle detaljer.">
+					description = <"*A test to quantify an individual's visual acuity as a measure of the ability to detect, resolve or recognize visual details. Sometimes referred to as a vision test.  (en)">
 				>
 				["at0001"] = <
 					text = <"Hendelsesserie">
