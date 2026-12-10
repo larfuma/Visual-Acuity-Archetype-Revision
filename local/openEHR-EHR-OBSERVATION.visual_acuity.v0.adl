@@ -167,7 +167,7 @@ Chen DZ, Tham YC, Shen L, Chee SP. A Comparative Validation Study of Near Visual
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"07dd125871b8b58b224b3c1800e61fb6">
+		["MD5-CAM-1.0.1"] = <"940b7d6598e059fe4da025f95d6e381d">
 		["build_uid"] = <"d9bd40da-aee6-40ac-a0d6-1acaa53c954b">
 		["ip_acknowledgements"] = <"This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyrighted material of the International Health Terminology Standards Development Organisation (IHTSDO). Where an implementation of this artefact makes use of SNOMED CT content, the implementer must have the appropriate SNOMED CT Affiliate license - for more information contact https://www.snomed.org/snomed-ct/get-snomed or info@snomed.org.">
 		["revision"] = <"0.0.1-alpha">
@@ -1248,7 +1248,7 @@ Coding with a terminology is recommended. Free text entry should only be permitt
 				>
 				["at0376"] = <
 					text = <"Glasses">
-					description = <"Eyeglasses or Spectacles.">
+					description = <"Eyeglasses or spectacles.">
 				>
 				["at0377"] = <
 					text = <"Rigid contact lens">
@@ -2253,7 +2253,7 @@ Coding with a terminology is recommended. Free text entry should only be permitt
 				>
 				["at0376"] = <
 					text = <"*Glasses (en)">
-					description = <"*Eyeglasses or Spectacles. (en)">
+					description = <"*Eyeglasses or spectacles. (en)">
 				>
 				["at0377"] = <
 					text = <"*Rigid contact lens (en)">
@@ -3257,7 +3257,7 @@ Koding med en terminologi anbefales. Fritekst bør kun tillates dersom det ikke 
 				>
 				["at0376"] = <
 					text = <"Briller">
-					description = <"*Eyeglasses or Spectacles. (en)">
+					description = <"*Eyeglasses or spectacles. (en)">
 				>
 				["at0377"] = <
 					text = <"Hard kontaktlinse">
