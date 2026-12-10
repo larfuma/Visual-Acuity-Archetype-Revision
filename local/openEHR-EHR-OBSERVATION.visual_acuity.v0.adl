@@ -167,7 +167,7 @@ Chen DZ, Tham YC, Shen L, Chee SP. A Comparative Validation Study of Near Visual
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"6be966ed5eb8f3ac492df7137a71d063">
+		["MD5-CAM-1.0.1"] = <"87f54565d9106f29870e053ecaef2eff">
 		["build_uid"] = <"d9bd40da-aee6-40ac-a0d6-1acaa53c954b">
 		["ip_acknowledgements"] = <"This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyrighted material of the International Health Terminology Standards Development Organisation (IHTSDO). Where an implementation of this artefact makes use of SNOMED CT content, the implementer must have the appropriate SNOMED CT Affiliate license - for more information contact https://www.snomed.org/snomed-ct/get-snomed or info@snomed.org.">
 		["revision"] = <"0.0.1-alpha">
@@ -1134,16 +1134,7 @@ Higher ordinal values represent better visual function. ">
 
 For binocular tests this cluster should be used per position in front of each of the eyes. and use of the \"In front of\"-Element is mandatory to ensure laterality is known. 
 
-Where multiple devices are positioned in front of the same eye, such as spectacles plus pinhole, this cluster should be used once for each.
-
-
-
-the \"in front of\"-element should be used to specify where each correction or device is positioned. 
-
-
-
-
-">
+Where multiple devices are positioned in front of the same eye, such as spectacles plus pinhole, this cluster should be used once for each.">
 				>
 				["at0294"] = <
 					text = <"Decimal notation result">
@@ -2143,16 +2134,7 @@ Higher ordinal values represent better visual function.  (en)">
 
 For binocular tests this cluster should be used per position in front of each of the eyes. and use of the \"In front of\"-Element is mandatory to ensure laterality is known. 
 
-Where multiple devices are positioned in front of the same eye, such as spectacles plus pinhole, this cluster should be used once for each.
-
-
-
-the \"in front of\"-element should be used to specify where each correction or device is positioned. 
-
-
-
-
- (en)">
+Where multiple devices are positioned in front of the same eye, such as spectacles plus pinhole, this cluster should be used once for each. (en)">
 				>
 				["at0294"] = <
 					text = <"*Decimal notation result (en)">
@@ -3152,16 +3134,7 @@ Høyere ordinalverdier representerer bedre synsfunksjon.">
 
 For binocular tests this cluster should be used per position in front of each of the eyes. and use of the \"In front of\"-Element is mandatory to ensure laterality is known. 
 
-Where multiple devices are positioned in front of the same eye, such as spectacles plus pinhole, this cluster should be used once for each.
-
-
-
-the \"in front of\"-element should be used to specify where each correction or device is positioned. 
-
-
-
-
- (en)">
+Where multiple devices are positioned in front of the same eye, such as spectacles plus pinhole, this cluster should be used once for each. (en)">
 				>
 				["at0294"] = <
 					text = <"Resultat i desimalnotasjon">
