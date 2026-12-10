@@ -167,7 +167,7 @@ Chen DZ, Tham YC, Shen L, Chee SP. A Comparative Validation Study of Near Visual
 		["original_namespace"] = <"org.openehr">
 		["original_publisher"] = <"openEHR Foundation">
 		["custodian_namespace"] = <"org.openehr">
-		["MD5-CAM-1.0.1"] = <"32e3aa11f2fa94c0e595b799bdbb113d">
+		["MD5-CAM-1.0.1"] = <"0d7b5b209279d35331ee39ad9de0f55a">
 		["build_uid"] = <"d9bd40da-aee6-40ac-a0d6-1acaa53c954b">
 		["ip_acknowledgements"] = <"This artefact includes content from SNOMED Clinical Terms® (SNOMED CT®) which is copyrighted material of the International Health Terminology Standards Development Organisation (IHTSDO). Where an implementation of this artefact makes use of SNOMED CT content, the implementer must have the appropriate SNOMED CT Affiliate license - for more information contact https://www.snomed.org/snomed-ct/get-snomed or info@snomed.org.">
 		["revision"] = <"0.0.1-alpha">
@@ -674,7 +674,7 @@ definition
 						state matches {
 							ITEM_TREE[at0041] matches {    -- Tree
 								items cardinality matches {0..*; unordered} matches {
-									CLUSTER[at0262] occurrences matches {0..*} matches {    -- Position in front of eye(s)
+									CLUSTER[at0262] occurrences matches {1..*} matches {    -- Position in front of eye(s)
 										items cardinality matches {1..*; unordered} matches {
 											ELEMENT[at0405] occurrences matches {0..1} matches {    -- In front of
 												value matches {
@@ -787,17 +787,19 @@ definition
 															at0616]    -- do not keep
 														}
 													}
+													DV_BOOLEAN matches {*}
 												}
 											}
 										}
 									}
-									ELEMENT[at0608] occurrences matches {0..1} matches {    -- Habituality of corrective state
+									ELEMENT[at0608] occurrences matches {0..1} matches {    -- Habituality of correction
 										value matches {
 											DV_CODED_TEXT matches {
 												defining_code matches {
 													[local::
-													at0609,    -- habitual
-													at0610]    -- not habitual
+													at0609,    -- Habitual for tested distance
+													at0619,    -- Habitual, but not for tested distance
+													at0610]    -- Not habitual
 												}
 											}
 										}
@@ -871,6 +873,10 @@ definition
 										value matches {
 											DV_TEXT matches {*}
 										}
+									}
+									allow_archetype CLUSTER[at0617] occurrences matches {0..*} matches {    -- Visual aid use pattern details
+										include
+											archetype_id/value matches {/.*/}
 									}
 								}
 							}
@@ -1129,8 +1135,9 @@ Higher ordinal values represent better visual function. ">
 				>
 				["at0262"] = <
 					text = <"Position in front of eye(s)">
-					description = <"A cluster describing what type of visual aid was used during the test, and which eye it was positioned in front of.">
-					comment = <"Where multiple devices are positioned in front of the same eye, this cluster is expected to be used once for each.">
+					description = <"A cluster describing devices, or lack thereof, which were positioned in front of one or both eyes during the test. ">
+					comment = <"Where multiple devices are positioned in front of the same eye, this cluster is expected to be used once for each.
+">
 				>
 				["at0294"] = <
 					text = <"Decimal notation result">
@@ -1860,16 +1867,16 @@ Supplementary results of reading visual acuity tests can be recorded via the 'su
 					description = <"In front of both eyes.">
 				>
 				["at0608"] = <
-					text = <"Habituality of corrective state">
+					text = <"Habituality of correction">
 					description = <"">
 				>
 				["at0609"] = <
-					text = <"habitual">
-					description = <"The individual is regularly in this corrective state is regularly">
+					text = <"Habitual for tested distance">
+					description = <"The correction used reflects what the individual regularly uses to see at the tested distance.">
 				>
 				["at0610"] = <
-					text = <"not habitual">
-					description = <"">
+					text = <"Not habitual">
+					description = <"The correction used does not reflect what the individual regularly uses.">
 				>
 				["at0614"] = <
 					text = <"Keep for next test">
@@ -1883,6 +1890,14 @@ Supplementary results of reading visual acuity tests can be recorded via the 'su
 				["at0616"] = <
 					text = <"do not keep">
 					description = <"">
+				>
+				["at0617"] = <
+					text = <"Visual aid use pattern details">
+					description = <"">
+				>
+				["at0619"] = <
+					text = <"Habitual, but not for tested distance">
+					description = <"The correction used reflects what the individual regularly uses, but not for viewing at the tested distance.">
 				>
 			>
 		>
@@ -2121,9 +2136,9 @@ Higher ordinal values represent better visual function.  (en)">
 				>
 				["at0262"] = <
 					text = <"*Position in front of eye(s) (en)">
-					description = <"*A cluster describing what type of visual aid was used during the test, and which eye it was positioned in front of. 
+					description = <"*A cluster describing devices, or lack thereof, which were positioned in front of one or both eyes during the test.  (en)">
+					comment = <"*Where multiple devices are positioned in front of the same eye, this cluster is expected to be used once for each.
  (en)">
-					comment = <"*Where multiple devices are positioned in front of the same eye, this cluster is expected to be used once for each. (en)">
 				>
 				["at0294"] = <
 					text = <"*Decimal notation result (en)">
@@ -2853,16 +2868,16 @@ Supplementary results of reading visual acuity tests can be recorded via the 'su
 					description = <"*In front of both eyes. (en)">
 				>
 				["at0608"] = <
-					text = <"*Habituality of corrective state (en)">
+					text = <"*Habituality of correction (en)">
 					description = <"">
 				>
 				["at0609"] = <
-					text = <"*habitual (en)">
-					description = <"*The individual is regularly in this corrective state is regularly (en)">
+					text = <"*Habitual for tested distance (en)">
+					description = <"*The correction used reflects what the individual regularly uses to see at the tested distance. (en)">
 				>
 				["at0610"] = <
-					text = <"*not habitual (en)">
-					description = <"">
+					text = <"*Not habitual (en)">
+					description = <"*The correction used does not reflect what the individual regularly uses. (en)">
 				>
 				["at0614"] = <
 					text = <"*Keep for next test (en)">
@@ -2876,6 +2891,14 @@ Supplementary results of reading visual acuity tests can be recorded via the 'su
 				["at0616"] = <
 					text = <"*do not keep (en)">
 					description = <"">
+				>
+				["at0617"] = <
+					text = <"*Visual aid use pattern details (en)">
+					description = <"">
+				>
+				["at0619"] = <
+					text = <"*Habitual, but not for tested distance (en)">
+					description = <"*The correction used reflects what the individual regularly uses, but not for viewing at the tested distance. (en)">
 				>
 			>
 		>
@@ -3114,8 +3137,9 @@ Høyere ordinalverdier representerer bedre synsfunksjon.">
 				>
 				["at0262"] = <
 					text = <"*Position in front of eye(s) (en)">
-					description = <"Et cluster som beskriver hvilken type synshjelpemiddel som ble brukt under undersøkelsen, og hvilket øye det var plassert foran.">
-					comment = <"Når flere hjelpemidler er plassert foran samme øye, forventes dette clusteret brukt én gang for hvert av dem.">
+					description = <"*A cluster describing devices, or lack thereof, which were positioned in front of one or both eyes during the test.  (en)">
+					comment = <"*Where multiple devices are positioned in front of the same eye, this cluster is expected to be used once for each.
+ (en)">
 				>
 				["at0294"] = <
 					text = <"Resultat i desimalnotasjon">
@@ -3844,16 +3868,16 @@ Supplerende resultater fra lesevisusundersøkelser kan registreres via SLOT-en '
 					description = <"*In front of both eyes. (en)">
 				>
 				["at0608"] = <
-					text = <"*Habituality of corrective state (en)">
+					text = <"*Habituality of correction (en)">
 					description = <"">
 				>
 				["at0609"] = <
-					text = <"*habitual (en)">
-					description = <"*The individual is regularly in this corrective state is regularly (en)">
+					text = <"*Habitual for tested distance (en)">
+					description = <"*The correction used reflects what the individual regularly uses to see at the tested distance. (en)">
 				>
 				["at0610"] = <
-					text = <"*not habitual (en)">
-					description = <"">
+					text = <"*Not habitual (en)">
+					description = <"*The correction used does not reflect what the individual regularly uses. (en)">
 				>
 				["at0614"] = <
 					text = <"*Keep for next test (en)">
@@ -3867,6 +3891,14 @@ Supplerende resultater fra lesevisusundersøkelser kan registreres via SLOT-en '
 				["at0616"] = <
 					text = <"*do not keep (en)">
 					description = <"">
+				>
+				["at0617"] = <
+					text = <"*Visual aid use pattern details (en)">
+					description = <"">
+				>
+				["at0619"] = <
+					text = <"*Habitual, but not for tested distance (en)">
+					description = <"*The correction used reflects what the individual regularly uses, but not for viewing at the tested distance. (en)">
 				>
 			>
 		>
